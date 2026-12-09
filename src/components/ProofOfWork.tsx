@@ -171,16 +171,16 @@ const systems: SystemCardProps[] = [
   },
   {
     id: "regprep-os",
-    badge: "Algorithmic Systems & Offline-First PWA",
+    badge: "Personal Study System · Offline-First PWA",
     title: "RegPrep OS: Regulatory Study Engine",
-    subtitle: "Zero-network, test-enforced PWA with FSRS scheduling & statistical readiness bounds",
+    subtitle: "Built for my own IFSCA & SEBI Grade A prep — zero-network PWA with FSRS scheduling & readiness bounds",
     scaleMetric: "114 sessions · 162 hours · FSRS clamped scheduling · AST-tested zero network leakage · 229 tests",
     problem:
-      "High-stakes regulatory competitive exams (IFSCA & SEBI Grade A) require rigorous consistency across hundreds of syllabus topics. Existing flashcard tools guess confidence, average percentages naively, and leak private data to cloud services.",
+      "Preparing for high-stakes regulatory exams (IFSCA Grade A 2026 & SEBI Grade A 2027) requires strict consistency across a fixed 42-day syllabus. Existing flashcard apps guess confidence, average percentages naively, and sync private study logs to cloud servers—so I built my own offline-first study operating system.",
     architecture: [
       {
-        label: "FSRS Spaced Repetition Clamping",
-        description: "Implements Free Spaced Repetition Scheduling clamped to an immovable 42-day calendar so review intervals never slide past exam date.",
+        label: "FSRS Clamping & Recovery Triage",
+        description: "Implements Free Spaced Repetition Scheduling clamped to an immovable 42-day calendar, paired with a 'Right now' energy/time recommender and missed-session debt triage.",
       },
       {
         label: "Wilson Score Statistical Lower Bounds",
