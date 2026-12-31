@@ -16,9 +16,73 @@ interface SystemCardProps {
   specBadges: string[];
   keyInsight: string;
   repoLink?: string;
+  liveLink?: string;
+  isPrivateRepo?: boolean;
 }
 
 const systems: SystemCardProps[] = [
+  {
+    id: "reconpulse",
+    badge: "Public Fintech Workbench · D2C Reconciliation",
+    title: "ReconPulse: 3-Way Marketplace Payout Auditor",
+    subtitle: "Forensic reconciliation engine for Amazon, Flipkart, Blinkit, Zepto & Swiggy Instamart",
+    scaleMetric: "5 leakage classes · Pure TS rupee-exact engine · 9/9 Vitest checks · Live CSV dispute packs",
+    problem:
+      "Indian D2C finance teams often reconcile payouts only at the bank-summary level, silently losing 2%–5% margin across 20,000+ settlement rows to commission overcharges, uncredited RTOs, weight-slab disputes, quick-commerce GRN shortages, and 1% GST TCS mismatches.",
+    architecture: [
+      {
+        label: "RFC-4180 CSV Schema Normalizer",
+        description: "Parses sample or uploaded marketplace settlement CSVs, normalizing keys deterministically by Order / PO ID + SKU + Channel before auditing.",
+      },
+      {
+        label: "Rupee-Exact 3-Way Match Engine",
+        description: "Cross-checks contracted rate cards against settlement payouts and WMS/GRN logs in pure TypeScript (src/engine/reconcile.ts) with unit-tested deterministic math.",
+      },
+      {
+        label: "Settlement Margin Bridge & Queue",
+        description: "Surfaces a visual gross-to-net margin bridge, recovery statement, and claim-window urgency queue highlighting disputes expiring in under 5 days.",
+      },
+      {
+        label: "1-Click Dispute Claim Packs",
+        description: "Generates channel-grouped evidence CSV exports alongside auto-drafted Key Account Manager (KAM) escalation emails ready to file before claim cutoffs.",
+      },
+    ],
+    specBadges: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "Vitest"],
+    keyInsight: "Summary-level reconciliation hides unit-level bleeding. Match Order ID, contract rate card, and warehouse inward scan on every single row.",
+    repoLink: "https://github.com/Aryan2725/reconpulse",
+    liveLink: "https://aryan2725.github.io/reconpulse/",
+  },
+  {
+    id: "creatorpulse",
+    badge: "Public Creator SaaS · Revenue Engine",
+    title: "CreatorPulse: Pre-Publish & Monetization Studio",
+    subtitle: "Zero-signup 3-in-1 studio for short-form UGC creators (10k–250k followers)",
+    scaleMetric: "<60s time-to-value · 3 integrated workflows · Standalone interactive pitch deck",
+    problem:
+      "Most AI creator tools sell marginal time savings and stall in high consumer churn. Short-form creators pay for tools that measurably lift 3-second retention, comment velocity, and brand-deal close rates without forcing an account wall first.",
+    architecture: [
+      {
+        label: "Hook & Retention Doctor",
+        description: "Diagnoses 3-second drop-off cliffs, visualizes a second-by-second 0s–30s Retention-Risk Curve, and outputs 3 rewrite archetypes with an instant Teleprompter Mode.",
+      },
+      {
+        label: "ReplyLoop Comment Engine",
+        description: "Generates 1 pinned comment plus 3 debate prompts engineered to spark multi-turn comment threads favored by TikTok, Reels, and Shorts ranking algorithms.",
+      },
+      {
+        label: "CreatorDeal Negotiator (Pro)",
+        description: "Parses brand DMs/briefs into a fair-rate range, flags 3 contract red flags (perpetual whitelisting, exclusivity, Net-60), and drafts a 1-click counter-offer email.",
+      },
+      {
+        label: "Usage-Gated PLG Flow",
+        description: "Delivers 2 full value audits before presenting the natural paywall modal, paired with full PRD, annotated wireframes, system flowchart, and web pitch deck.",
+      },
+    ],
+    specBadges: ["React 18", "TypeScript", "Vite 6", "Tailwind CSS", "Recharts", "PLG / PRD"],
+    keyInsight: "Don't gate an unverified promise behind signup. Let users experience a concrete score jump before asking for payment.",
+    repoLink: "https://github.com/Aryan2725/creatorpulse",
+    liveLink: "https://creatorpulse-nu.vercel.app",
+  },
   {
     id: "ce-profiling",
     badge: "Enterprise Data Engine · Anveshan",
@@ -240,17 +304,30 @@ export const ProofOfWork = () => {
                   </p>
                 </div>
 
-                {system.repoLink && (
-                  <a
-                    href={system.repoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-secondary/50 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/[0.2] transition-colors"
-                  >
-                    <span>Inspect Repository</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {system.liveLink && (
+                    <a
+                      href={system.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/40 bg-primary/10 text-xs font-mono text-primary hover:bg-primary/20 transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {system.repoLink && (
+                    <a
+                      href={system.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-secondary/50 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/[0.2] transition-colors"
+                    >
+                      <span>{system.badge.includes("Anveshan") || system.id === "regprep-os" ? "Private Repo" : "Inspect Repo"}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Hard Scale Metric Banner */}
