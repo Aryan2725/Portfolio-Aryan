@@ -77,6 +77,17 @@ const prds: SpecItem[] = [
     icon: DollarSign,
     link: "/runway_genius_prd.pdf",
   },
+  {
+    id: "creatorpulse-prd",
+    title: "CreatorPulse Studio",
+    category: "Creator Monetization PRD & Strategy Pack",
+    description: "Full 8x PRD, annotated wireframes, and system flowchart for a zero-signup pre-publish retention & brand-deal negotiation studio.",
+    specs: ["<60s Zero-Signup Funnel", "Retention-Risk Scoring", "Usage-Gated Paywall Loop"],
+    stack: ["React 18", "TypeScript", "Recharts"],
+    icon: Terminal,
+    link: "https://github.com/Aryan2725/creatorpulse/blob/main/docs/CreatorPulse_PRD_and_Strategy_Pack.pdf",
+    isExternal: true,
+  },
 ];
 
 export const ProductDocumentation = () => {
